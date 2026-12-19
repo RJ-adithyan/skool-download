@@ -21,7 +21,7 @@ Only use it on classrooms you have access to and the right to keep a copy of.
 ## Install
 
 ```bash
-npx skills add RJ-adithyan/skool-download
+npx skills add RJ-adithyan/skool-download -g
 ```
 
 Or copy it by hand:

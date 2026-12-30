@@ -1,16 +1,19 @@
 # skool-download
 
-A Claude Code skill that saves a Skool classroom to your computer. Paste a classroom link into
-Claude Code, say "download this", and you get:
+A Claude Code skill that saves Skool lessons to your computer. Paste a classroom link into Claude
+Code and say what you want: the entire classroom, one module, or specific videos. Claude then asks
+if you want only the video or also what is in its description. With everything on, you get:
 
-- every lesson video as an MP4, in the best quality yt-dlp finds
+- each lesson video as an MP4, in the best quality yt-dlp finds
 - a notes file per lesson with its text and links
+- files attached to a lesson on Skool, such as zips and PDFs
+- files and folders on Google Drive linked in a lesson, when they are public
 - Google Docs, Sheets and Slides linked in a lesson, saved as Word, Excel and PowerPoint files
   (when the doc is shared with "anyone with the link")
 - Loom videos linked in a lesson, as MP4
 - an `index.md` listing what was saved for each lesson
 
-Files land in one folder per level, with lessons numbered in course order.
+It never unpacks or runs a file it saved. Files land in one folder per module, with lessons numbered in course order.
 
 It uses the Skool login already saved in your browser (Safari, Brave or Chrome). The script reads
 that login from disk and loads the classroom pages from the terminal. It never opens your browser
@@ -40,7 +43,7 @@ git clone https://github.com/RJ-adithyan/skool-download ~/.claude/skills/skool-d
   script can read Safari's saved login
 - Brave or Chrome: macOS asks for your login password once, to unlock the browser's saved login
 
-Tested on macOS with Safari. Brave and Chrome go through the same yt-dlp cookie reader but have
+Tested on macOS with Safari and Brave. Chrome goes through the same yt-dlp cookie reader but has
 not been tested here, and neither have Windows or Linux.
 
 ## Use it without Claude
@@ -50,6 +53,15 @@ From the skill's folder (`~/.claude/skills/skool-download` after a manual instal
 ```bash
 python3 scripts/skool_dl.py "https://www.skool.com/<group>/classroom/<id>" "~/Downloads/My Course" --browser safari
 ```
+
+That saves the entire classroom. Add flags to save less:
+
+- `--module "Module name"` saves one module
+- `--lesson "Lesson name"` saves one lesson. An ID or the lesson's `?md=` link works too
+- `--video-only` skips the notes and files
+- `--list` prints the modules and lessons with their IDs, and saves nothing
+
+Repeat `--module` or `--lesson` to save several.
 
 With Homebrew's yt-dlp, swap `python3` for the Python it runs on:
 `"$(head -1 "$(which yt-dlp)" | cut -c3-)"`.
